@@ -1,0 +1,191 @@
+{% extends "base.html" %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block title %}Create Endorsement{% endblock %}
+
+{% block content %}
+<div class="p-4 sm:p-6 max-w-4xl mx-auto bg-white rounded-2xl shadow-xl space-y-6">
+
+    <!-- 🔥 HEADER -->
+    <div class="border-b pb-4 space-y-2">
+
+        <div class="flex items-center gap-4">
+
+            <!-- LOGO -->
+            <img src="{% static 'images/logo.png' %}" class="w-16">
+
+            <!-- COMPANY INFO -->
+            <div class="text-center w-full">
+                <div class="text-lg font-bold text-gray-800">
+                    পাইওনিয়ার ইন্সুরেন্স পিএলসি
+                </div>
+                <div class="text-sm font-semibold tracking-wide">
+                    PIONEER INSURANCE PLC
+                </div>
+                <div class="text-xs text-gray-500">
+                    Head Office: Rangs Babylonia, Dhaka
+                </div>
+            </div>
+
+        </div>
+
+        <!-- POLICY INFO -->
+        <p class="text-sm text-gray-600">
+            Policy No:
+            <span class="font-semibold text-gray-800">
+                {{ firepolicy.policy_no }}
+            </span>
+        </p>
+
+    </div>
+
+
+    <!-- ❌ ERRORS -->
+    {% if form.non_field_errors %}
+        <div class="bg-red-100 border border-red-300 text-red-700 px-4 py-3 rounded-lg">
+            {{ form.non_field_errors }}
+        </div>
+    {% endif %}
+
+
+    <!-- 🧾 FORM -->
+    <form method="post" class="space-y-6">
+        {% csrf_token %}
+
+        <!-- 📄 BASIC INFO -->
+        <div>
+            <h2 class="text-lg font-semibold text-gray-700 border-b pb-1 mb-3">
+                Basic Information
+            </h2>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+                {% for field in form %}
+                    {% if field.name in "firepolicy endorsement_type date narration" %}
+                        <div class="sm:col-span-1 {% if field.name == 'narration' %}sm:col-span-2{% endif %}">
+                            <label class="block text-sm font-semibold mb-1">
+                                {{ field.label }}
+                                {% if field.field.required %}
+                                    <span class="text-red-500">*</span>
+                                {% endif %}
+                            </label>
+
+                            {% render_field field class="w-full border rounded-xl px-3 py-2 text-sm focus:ring-2 focus:ring-blue-500" %}
+
+                            {% for error in field.errors %}
+                                <p class="text-red-500 text-xs mt-1">{{ error }}</p>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+
+        <!-- 💰 SUM INSURED -->
+        <div>
+            <h2 class="text-lg font-semibold text-gray-700 border-b pb-1 mb-3">
+                Sum Insured
+            </h2>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+                {% for field in form %}
+                    {% if field.name in "new_sum_insured total_sum_insured" %}
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">
+                                {{ field.label }}
+                            </label>
+
+                            {% render_field field class="w-full border rounded-xl px-3 py-2 text-sm" %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+
+        <!-- ⚠️ RISK -->
+        <div>
+            <h2 class="text-lg font-semibold text-gray-700 border-b pb-1 mb-3">
+                Risk Details
+            </h2>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+                {% for field in form %}
+                    {% if field.name in "risk risk_rate construction" %}
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">
+                                {{ field.label }}
+                            </label>
+
+                            {% render_field field class="w-full border rounded-xl px-3 py-2 text-sm" %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+
+        <!-- 📊 PREMIUM -->
+        <div>
+            <h2 class="text-lg font-semibold text-gray-700 border-b pb-1 mb-3">
+                Premium Factors
+            </h2>
+
+            <div class="grid sm:grid-cols-3 gap-4">
+                {% for field in form %}
+                    {% if field.name in "loading fea ve discount special_discount" %}
+                        <div>
+                            <label class="block text-sm font-semibold mb-1">
+                                {{ field.label }}
+                            </label>
+
+                            {% render_field field class="w-full border rounded-xl px-3 py-2 text-sm" %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+
+        <!-- 🏭 PROPERTY -->
+        <div>
+            <h2 class="text-lg font-semibold text-gray-700 border-b pb-1 mb-3">
+                Property Information
+            </h2>
+
+            <div class="grid sm:grid-cols-2 gap-4">
+                {% for field in form %}
+                    {% if field.name in "occupation situation owner_of_premises property_insured" %}
+                        <div class="{% if field.name == 'property_insured' %}sm:col-span-2{% endif %}">
+                            <label class="block text-sm font-semibold mb-1">
+                                {{ field.label }}
+                            </label>
+
+                            {% render_field field class="w-full border rounded-xl px-3 py-2 text-sm" %}
+                        </div>
+                    {% endif %}
+                {% endfor %}
+            </div>
+        </div>
+
+
+        <!-- 🔘 ACTIONS -->
+        <div class="flex justify-between items-center pt-4 border-t">
+
+            <a href="{% url 'insurance:fire_endorsement_list' firepolicy_pk=firepolicy.pk %}"
+               class="text-gray-600 hover:text-black">
+                ← Back
+            </a>
+
+            <button type="submit"
+                    class="bg-blue-600 hover:bg-blue-700 text-white font-semibold px-6 py-2 rounded-xl shadow">
+                Save Endorsement
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+{% endblock %}

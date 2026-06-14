@@ -1,0 +1,139 @@
+{% extends "base.html" %}
+{% load humanize %}
+
+{% block title %}Marine Cover Notes{% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto p-6 space-y-6">
+
+    <!-- NAV -->
+    <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-gray-600">
+        <a href="{% url 'logout' %}"
+                   class="px-4 py-2 bg-red-500 text-white text-sm rounded-lg hover:bg-red-600 transition">
+                    Logout
+        </a>
+        {% if user.is_authenticated %}
+            <a href="{% url 'insurance:dashboard' %}" class="hover:text-blue-600 transition">
+                Dashboard
+            </a>
+            <span>/</span>
+        {% endif %}
+        <span class="text-gray-800 font-semibold">Marine Cover Notes</span>
+    </nav>
+
+    <!-- HEADER -->
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+
+        <h1 class="text-2xl sm:text-3xl font-bold text-gray-800">
+            Marine Cover Notes
+        </h1>
+
+        <a href="{% url 'insurance:marinecovernote_create' %}"
+           class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg shadow transition">
+            + Create Cover Note
+        </a>
+
+    </div>
+
+    {% if marinecovernotes %}
+
+    <!-- TABLE CARD -->
+    <div class="bg-white rounded-xl shadow">
+
+        <div class="overflow-x-auto">
+
+            <table class="min-w-full text-sm">
+
+                <!-- HEADER -->
+                <thead class="bg-gray-800 text-white uppercase text-xs tracking-wider">
+                    <tr>
+                        <th class="px-4 py-3 text-left">Policy No</th>
+                        <th class="px-4 py-3 text-left">Insured</th>
+                        <th class="px-4 py-3 text-right">Sum Insured</th>
+                        <th class="px-4 py-3 text-right">Premium</th>
+                        <th class="px-4 py-3 text-center">Actions</th>
+                    </tr>
+                </thead>
+
+                <!-- BODY -->
+                <tbody class="divide-y divide-gray-100">
+
+                    {% for policy in marinecovernotes %}
+                    <tr class="hover:bg-gray-50 transition">
+
+                        <td class="px-4 py-3 font-medium text-gray-800">
+                            {{ policy.policy_no|default:"-" }}
+                        </td>
+
+                        <td class="px-4 py-3 text-gray-600">
+                            {{ policy.insured_name|default:"-" }}
+                        </td>
+
+                        <td class="px-4 py-3 text-right">
+                            Tk. {{ policy.total_sum_insured|floatformat:2|intcomma }}
+                        </td>
+
+                        <td class="px-4 py-3 text-right font-semibold text-green-700">
+                            Tk. {{ policy.total_premium|floatformat:2|intcomma }}
+                        </td>
+
+                        <!-- ACTIONS -->
+                        <td class="px-4 py-3">
+                            <div class="flex justify-center flex-wrap gap-2">
+
+                                <a href="{% url 'insurance:marinecovernote_detail' policy.pk %}"
+                                   class="px-3 py-1 text-xs bg-blue-100 text-blue-700 rounded hover:bg-blue-200">
+                                    View
+                                </a>
+
+                                <a href="{% url 'insurance:marinecovernote_update' policy.pk %}"
+                                   class="px-3 py-1 text-xs bg-green-100 text-green-700 rounded hover:bg-green-200">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'insurance:marinecovernote_delete' policy.pk %}"
+                                   class="px-3 py-1 text-xs bg-red-100 text-red-700 rounded hover:bg-red-200"
+                                   onclick="return confirm('Are you sure to delete this policy?');">
+                                    Delete
+                                </a>
+
+                                <a href="{% url 'insurance:marinecovernote_pdf' policy.pk %}"
+                                   class="px-3 py-1 text-xs bg-gray-200 text-gray-800 rounded hover:bg-gray-300">
+                                    PDF
+                                </a>
+
+                            </div>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+    {% else %}
+
+    <!-- EMPTY STATE -->
+    <div class="bg-white p-10 rounded-xl shadow text-center">
+
+        <p class="text-gray-500 text-lg">
+            No Marine Cover Notes found
+        </p>
+
+        <a href="{% url 'insurance:marinecovernote_create' %}"
+           class="mt-4 inline-block bg-blue-600 hover:bg-blue-700 text-white px-5 py-2 rounded-lg">
+            Create First Cover Note
+        </a>
+
+    </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

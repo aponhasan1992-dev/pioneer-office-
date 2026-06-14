@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Fire Endorsements Report</title>
+
+{% load humanize %}
+
+<style>
+
+@page {
+    size: A4;
+    margin: 12mm 10mm 15mm 10mm;
+}
+
+body {
+    font-family: "Times New Roman", serif;
+    font-size: 11px;
+    line-height: 1.4;
+    color: #000;
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    border-bottom: 2px solid #000;
+    padding-bottom: 6px;
+    margin-bottom: 10px;
+}
+
+.company-bn {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.company-en {
+    font-size: 14px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.address {
+    font-size: 10px;
+    margin-top: 2px;
+}
+
+.title {
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 6px;
+    text-decoration: underline;
+}
+
+/* SUMMARY */
+.summary {
+    margin: 10px 0;
+    font-size: 11px;
+}
+
+/* TABLE */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 8px;
+}
+
+.table th, .table td {
+    border: 1px solid #000;
+    padding: 5px;
+}
+
+.table th {
+    background: #f2f2f2;
+    text-align: center;
+    font-size: 10.5px;
+}
+
+.table td {
+    font-size: 10.5px;
+}
+
+/* PDF SAFE */
+thead { display: table-header-group; }
+tr { page-break-inside: avoid; }
+
+/* ALIGN */
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+
+/* BADGE */
+.badge {
+    display: inline-block;
+    padding: 3px 8px;
+    font-size: 10px;
+    border: 1px solid #000;
+    border-radius: 3px;
+    background: #f9f9f9;
+}
+
+/* SIGNATURE */
+.signature-table {
+    width: 100%;
+    margin-top: 45px;
+}
+
+.signature-table td {
+    text-align: center;
+    font-size: 11px;
+}
+
+.sign-line {
+    margin-top: 40px;
+    border-top: 1px solid #000;
+    width: 180px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* FOOTER */
+.footer {
+    text-align: center;
+    font-size: 10px;
+    margin-top: 20px;
+    border-top: 1px solid #ddd;
+    padding-top: 5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<div class="header">
+    <div class="company-bn">পাইওনিয়ার ইন্সুরেন্স পিএলসি</div>
+    <div class="company-en">PIONEER INSURANCE PLC</div>
+    <div class="address">
+        Head Office: Rangs Babylonia, Dhaka
+    </div>
+    <div class="title">FIRE ENDORSEMENT REPORT</div>
+</div>
+
+<!-- SUMMARY -->
+<div class="summary">
+    <strong>Total Records:</strong> {{ object_list|length }} |
+    <strong>Report Type:</strong> Fire Insurance Endorsements
+</div>
+
+<!-- TABLE -->
+<table class="table">
+
+    <thead>
+        <tr>
+            <th>#</th>
+            <th>Policy No</th>
+            <th>Endorsement No</th>
+            <th>Insured Name</th>
+            <th>Type</th>
+            <th>Sum Insured</th>
+            <th>Premium</th>
+            <th>Date</th>
+        </tr>
+    </thead>
+
+    <tbody>
+        {% for e in object_list %}
+        <tr>
+
+            <td class="text-center">{{ forloop.counter }}</td>
+            <td class="text-center">{{ e.firepolicy.policy_no }}</td>
+            <td class="text-center">{{ e.endorsement_no }}</td>
+            <td>{{ e.firepolicy.insured_name }}</td>
+
+            <td class="text-center">
+                <span class="badge">
+                    {{ e.get_endorsement_type_display }}
+                </span>
+            </td>
+
+            <td class="text-right">
+                {{ e.total_sum_insured|floatformat:2|intcomma }}
+            </td>
+
+            <td class="text-right">
+                {{ e.additional_premium|floatformat:2|intcomma }}
+            </td>
+
+            <td class="text-center">
+                {{ e.date|date:"d-m-Y" }}
+            </td>
+
+        </tr>
+        {% empty %}
+        <tr>
+            <td colspan="8" class="text-center">
+                No endorsements found
+            </td>
+        </tr>
+        {% endfor %}
+    </tbody>
+
+</table>
+
+<!-- SIGNATURE -->
+<table class="signature-table">
+    <tr>
+        <td>
+            <div class="sign-line"></div>
+            Prepared By
+        </td>
+        <td>
+            <div class="sign-line"></div>
+            Checked By
+        </td>
+        <td>
+            <div class="sign-line"></div>
+            Authorized Signatory
+        </td>
+    </tr>
+</table>
+
+<!-- FOOTER -->
+<div class="footer">
+    System Generated Document | Pioneer Insurance PLC
+</div>
+
+</body>
+</html>

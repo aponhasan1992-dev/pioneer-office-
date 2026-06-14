@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block content %}
+
+<div class="p-6 max-w-5xl mx-auto space-y-6">
+
+<div class="bg-white rounded-xl shadow-lg p-6 space-y-6">
+
+<!-- ===== LETTERHEAD ===== -->
+<table style="width: 100%; border-bottom: 2px solid #0f172a; margin-bottom: 12px;">
+
+    <tr>
+
+        <td style="width: 90px;">
+            <img src="{% static 'images/logo.png' %}" style="width: 80px;">
+        </td>
+
+        <td style="text-align: center;">
+
+            <div style="font-size: 18px; font-weight: 700;">
+                PIONEER INSURANCE PLC
+            </div>
+
+            <div style="font-size: 14px;">
+                পাইওনিয়ার ইন্সুরেন্স পিএলসি
+            </div>
+
+        </td>
+
+    </tr>
+
+</table>
+
+<!-- ===== TITLE ===== -->
+<div style="text-align: center; margin-bottom: 15px;">
+    <h1 style="font-size: 18px; font-weight: 700;">
+        MARINE COVER NOTE
+    </h1>
+
+    <div style="font-size: 12px;">
+        Policy No: <b>{{ covernote.policy_no }}</b>
+    </div>
+</div>
+
+<!-- ===== POLICY INFO ===== -->
+<div class="p-4 bg-gray-50 border rounded-lg">
+    <h2 class="text-lg font-semibold mb-3">Policy Information</h2>
+
+    <div class="grid sm:grid-cols-2 gap-3 text-sm">
+
+        <p><b>Policy No:</b> {{ covernote.policy_no }}</p>
+        <p><b>Insured Name:</b> {{ covernote.insured_name }}</p>
+        <p><b>Address:</b> {{ covernote.insured_address }}</p>
+        <p><b>Issue Date:</b> {{ covernote.issue_date|date:"d-m-Y" }}</p>
+        <p><b>From:</b> {{ covernote.period_from|date:"d-m-Y" }}</p>
+        <p><b>To:</b> {{ covernote.period_to|date:"d-m-Y" }}</p>
+
+    </div>
+</div>
+
+<!-- ===== COVERAGE ===== -->
+<div class="p-4 bg-gray-50 border rounded-lg">
+    <h2 class="text-lg font-semibold mb-3">Coverage Details</h2>
+
+    <div class="grid sm:grid-cols-2 gap-3 text-sm">
+
+        <p><b>Insured Amount:</b> {{ covernote.insured_amount }}</p>
+        <p><b>Currency:</b> {{ covernote.currency }}</p>
+        <p><b>Exchange Rate:</b> {{ covernote.exchange_rate }}</p>
+        <p><b>Loading:</b> {{ covernote.loading }}%</p>
+        <p><b>Tolerance:</b> {{ covernote.tolerance }}%</p>
+
+        <p class="font-bold text-blue-700 sm:col-span-2">
+            Total Sum Insured: {{ covernote.total_sum_insured }}
+        </p>
+
+    </div>
+</div>
+
+<!-- ===== PREMIUM ===== -->
+<div class="p-4 bg-blue-50 border rounded-lg">
+    <h2 class="text-lg font-semibold mb-3">Premium Details</h2>
+
+    <div class="grid sm:grid-cols-2 gap-3 text-sm">
+
+        <p><b>Net Premium:</b> {{ covernote.net_premium }}</p>
+        <p><b>Stamp Duty:</b> {{ covernote.stamp_duty }}</p>
+        <p><b>VAT Amount:</b> {{ covernote.vat_amount }}</p>
+
+        <p class="text-green-700 font-bold sm:col-span-2">
+            Total Premium: {{ covernote.total_premium }}
+        </p>
+
+        {% if covernote.vat_exempted %}
+        <p class="text-red-600 sm:col-span-2">
+            VAT Exempted
+        </p>
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- ===== VOYAGE ===== -->
+<div class="p-4 bg-gray-50 border rounded-lg">
+    <h2 class="text-lg font-semibold mb-3">Voyage Details</h2>
+
+    <div class="grid sm:grid-cols-2 gap-3 text-sm">
+
+        <p><b>From:</b> {{ covernote.voyage_from }}</p>
+        <p><b>To:</b> {{ covernote.voyage_to }}</p>
+        <p><b>Transit:</b> {{ covernote.transit_by }}</p>
+
+        <p class="sm:col-span-2">
+            <b>Goods:</b><br>
+            {{ covernote.goods_description|default:"-" }}
+        </p>
+
+    </div>
+</div>
+
+<!-- ===== BUTTONS ===== -->
+<div class="flex gap-3">
+
+    <a href="{% url 'insurance:marinecovernote_pdf' covernote.pk  %}"
+       class="bg-green-600 text-white px-4 py-2 rounded">
+        Original
+    </a>
+
+    <a href="{% url 'insurance:marinecovernote_pdf' object.pk %}"
+       class="bg-gray-500 text-white px-4 py-2 rounded">
+        Copy
+    </a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,148 @@
+{% extends "base.html" %}
+
+{% block title %}
+Marine Hull Policy Form
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-6xl mx-auto p-6">
+
+    <!-- ===== MAIN CARD ===== -->
+    <div class="bg-white shadow-xl rounded-2xl overflow-hidden border border-gray-200">
+
+        <!-- ===== LETTERHEAD ===== -->
+        <div class="border-b border-gray-300 px-8 py-6 bg-gray-50">
+
+            <div class="flex items-center justify-between">
+
+                <!-- LOGO -->
+                <div class="w-24">
+                    <img src="http://127.0.0.1:8000/static/images/logo.png"
+                         class="w-20 h-auto">
+                </div>
+
+                <!-- COMPANY INFO -->
+                <div class="flex-1 text-center">
+
+                    <h1 class="text-2xl font-bold tracking-wide text-gray-900">
+                        PIONEER INSURANCE PLC
+                    </h1>
+
+                    <p class="text-sm font-semibold text-gray-700 mt-1">
+                        পাইওনিয়ার ইন্সুরেন্স পিএলসি
+                    </p>
+
+                    <p class="text-xs text-gray-500 mt-2 leading-relaxed">
+                        Head Office: 5th Floor, Rangs Babylonia,<br>
+                        246 Bir Uttam Mir Shawkat Sarak, Dhaka-1208
+                    </p>
+
+                </div>
+
+                <!-- EMPTY SPACE -->
+                <div class="w-24"></div>
+
+            </div>
+
+        </div>
+
+        <!-- ===== TITLE ===== -->
+        <div class="px-8 pt-8 pb-4">
+
+            <div class="text-center">
+
+                <h2 class="text-2xl font-bold text-gray-800 uppercase tracking-wide">
+
+                    {% if policy %}
+                        Edit Marine Hull Policy
+                    {% else %}
+                        Create Marine Hull Policy
+                    {% endif %}
+
+                </h2>
+
+                <div class="w-28 h-1 bg-blue-700 mx-auto mt-3 rounded-full"></div>
+
+                <p class="text-sm text-gray-500 mt-3">
+                    Marine Hull Insurance Policy Information Form
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- ===== FORM ===== -->
+        <form method="POST" class="px-8 pb-8">
+
+            {% csrf_token %}
+
+            <!-- ===== FORM SECTION ===== -->
+            <div class="bg-gray-50 border border-gray-200 rounded-2xl p-6">
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+
+                    {% for field in form %}
+
+                    <div>
+
+                        <!-- LABEL -->
+                        <label class="block text-sm font-semibold text-gray-700 mb-2">
+                            {{ field.label }}
+                        </label>
+
+                        <!-- FIELD -->
+                        <div class="w-full">
+                            {{ field }}
+                        </div>
+
+                        <!-- HELP TEXT -->
+                        {% if field.help_text %}
+                            <p class="text-xs text-gray-500 mt-1">
+                                {{ field.help_text }}
+                            </p>
+                        {% endif %}
+
+                        <!-- ERRORS -->
+                        {% if field.errors %}
+                            <p class="text-sm text-red-600 mt-1">
+                                {{ field.errors.0 }}
+                            </p>
+                        {% endif %}
+
+                    </div>
+
+                    {% endfor %}
+
+                </div>
+
+            </div>
+
+            <!-- ===== BUTTONS ===== -->
+            <div class="mt-8 flex flex-wrap gap-4 justify-center">
+
+                <!-- SAVE -->
+                <button type="submit"
+                        class="bg-blue-700 hover:bg-blue-800 text-white px-8 py-3 rounded-xl font-semibold shadow-md transition duration-200">
+
+                    Save Policy
+
+                </button>
+
+                <!-- CANCEL -->
+                <a href="{% url 'insurance:marine_hull_policy_list' %}"
+                   class="bg-gray-200 hover:bg-gray-300 text-gray-700 px-8 py-3 rounded-xl font-semibold transition duration-200">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

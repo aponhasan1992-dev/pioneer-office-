@@ -1,0 +1,109 @@
+{% extends "base.html" %}
+{% load widget_tweaks %}
+{% load static %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto p-6 bg-white rounded-2xl shadow-lg space-y-6">
+
+<!-- HEADER -->
+<div class="border-b pb-4 text-center space-y-2">
+
+    <table style="width: 100%; border-bottom: 1px solid #ddd;">
+        <tr>
+
+            <td style="width: 120px;">
+                <img src="{% static 'images/logo.png' %}" style="width: 85px;">
+            </td>
+
+            <td style="text-align: center;">
+                <div style="font-size: 20px; font-weight: 700;">
+                    পাইওনিয়ার ইন্সুরেন্স পিএলসি
+                </div>
+
+                <div style="font-size: 14px; font-weight: 600;">
+                    PIONEER INSURANCE PLC
+                    <br>Rangs Babylonia (5th floor), 246 Bir Uttam Mir Shawkat Sarak, Tejgaon, Dhaka-1208</br>
+                </div>
+
+            </td>
+
+        </tr>
+    </table>
+
+    <h1 class="text-2xl font-bold text-gray-800 mt-2">
+        {% if form.instance.pk %}
+            Edit Marine Cover Note - {{ form.instance.policy_no }}
+        {% else %}
+            Create Marine Cover Note
+        {% endif %}
+    </h1>
+
+</div>
+
+<form method="POST" class="space-y-6">
+    {% csrf_token %}
+
+    <!-- GLOBAL ERRORS -->
+    {% if form.non_field_errors %}
+    <div class="bg-red-100 text-red-700 p-3 rounded">
+        {{ form.non_field_errors }}
+    </div>
+    {% endif %}
+
+    <!-- 🔥 ALL FORM FIELDS (FIXED) -->
+    <div class="grid md:grid-cols-2 gap-4">
+
+        {% for field in form %}
+        <div>
+            <label class="block text-sm font-medium mb-1">
+                {{ field.label }}
+            </label>
+
+            {% render_field field class="w-full border rounded-xl px-3 py-2" %}
+
+            {% for error in field.errors %}
+                <p class="text-red-500 text-xs">{{ error }}</p>
+            {% endfor %}
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <!-- PREMIUM SECTION -->
+    <div class="p-5 bg-blue-50 border rounded-xl">
+
+        <h2 class="font-semibold mb-3">Premium (Auto)</h2>
+
+        <div class="grid md:grid-cols-2 gap-3 text-sm">
+
+            <input value="{{ form.instance.total_sum_insured }}" readonly class="bg-gray-100 p-2 rounded">
+            <input value="{{ form.instance.net_premium }}" readonly class="bg-gray-100 p-2 rounded">
+            <input value="{{ form.instance.stamp_duty }}" readonly class="bg-gray-100 p-2 rounded">
+            <input value="{{ form.instance.vat_amount }}" readonly class="bg-gray-100 p-2 rounded">
+            <input value="{{ form.instance.total_premium }}" readonly class="bg-gray-100 p-2 rounded">
+
+        </div>
+
+    </div>
+
+    <!-- BUTTONS -->
+    <div class="flex gap-3 pt-4 border-t">
+
+        <button type="submit"
+                class="bg-blue-600 text-white px-6 py-2 rounded-xl">
+            Save
+        </button>
+
+        <a href="{% url 'insurance:marinecovernote_list' %}"
+           class="bg-gray-500 text-white px-6 py-2 rounded-xl">
+            Cancel
+        </a>
+
+    </div>
+
+</form>
+
+</div>
+
+{% endblock %}

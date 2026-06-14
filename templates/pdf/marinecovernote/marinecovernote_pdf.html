@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Marine Cover Note - {{ covernote.policy_no }}</title>
+
+<style>
+
+/* ===== PAGE ===== */
+@page {
+    size: A4;
+    margin: 12mm 10mm 15mm 10mm;
+}
+
+/* ===== GLOBAL ===== */
+body {
+    font-family: "Times New Roman", serif;
+    font-size: 11.5px;
+    line-height: 1.5;
+    color: #000;
+    margin: 0;
+}
+
+/* ===== HEADER ===== */
+.header-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.header-table td {
+    vertical-align: top;
+    border: collapse;
+    border-bottom: 2px solid #000;
+}
+
+.company-name {
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.company-sub {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.company-address {
+    font-size: 10.5px;
+}
+
+.copy-badge {
+    border: 1.5px solid #000;
+    padding: 5px 12px;
+    font-size: 12px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* ===== TITLE ===== */
+.doc-title {
+    text-align: center;
+    margin-top: 8px;
+}
+
+.doc-title h1 {
+    font-size: 16px;
+    margin: 0;
+    letter-spacing: 1px;
+}
+
+.doc-title p {
+    margin: 2px 0 0 0;
+    font-size: 12px;
+}
+
+/* ===== META ===== */
+.meta-table {
+    width: 100%;
+    margin-top: 6px;
+    margin-bottom: 10px;
+}
+
+.meta-table td {
+    font-size: 11.5px;
+}
+
+/* ===== SECTION ===== */
+.section-title {
+    font-weight: bold;
+    font-size: 12px;
+    margin-top: 10px;
+    border-bottom: collapse;
+    padding-bottom: px;
+}
+
+/* ===== TABLE ===== */
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 4px;
+}
+
+.table td {
+    padding: 4px 6px;
+    vertical-align: top;
+}
+
+/* subtle corporate lines */
+.table tr:not(:last-child) td {
+    border-bottom:
+}
+
+.label {
+    width: 28%;
+    font-weight: 600;
+}
+
+/* ===== HIGHLIGHT BOX (Premium) ===== */
+.premium-box {
+    border: 1.5px solid #000;
+    margin-top: 6px;
+}
+
+.premium-box td {
+    padding: 5px 6px;
+}
+
+/* ===== TEXT ===== */
+.marine-text {
+    font-size: 11px;
+    text-align: justify;
+    margin-top: 8px;
+}
+
+/* ===== FOOTER ===== */
+.footer-note {
+    font-size: 10px;
+    margin-top: 12px;
+}
+
+/* ===== SIGNATURE ===== */
+.signature-table {
+    width: 100%;
+    margin-top: 50px;
+    text-align: center;
+}
+
+.sign-line {
+    border-top: 1px solid #000;
+    width: 180px;
+    margin: 35px auto 5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<table class="header-table">
+<tr>
+
+    <td style="width:120px;">
+        <img src="http://127.0.0.1:8000/static/images/logo.png" style="width:80px;">
+    </td>
+
+    <td style="text-align:center;">
+        <div class="company-name">পাইওনিয়ার ইন্সুরেন্স পিএলসি</div>
+        <div class="company-sub">PIONEER INSURANCE PLC</div>
+        <div class="company-address">
+            Head Office: Rangs Babylonia, Dhaka-1208
+        </div>
+    </td>
+
+    <td style="width:120px; text-align:right;">
+        <div class="copy-badge">
+            {% if copy_type == "rough" %}
+                ROUGH
+            {% elif copy_type == "copy" %}
+                COPY
+            {% else %}
+                ORIGINAL
+            {% endif %}
+        </div>
+    </td>
+
+</tr>
+</table>
+
+<!-- ===== TITLE ===== -->
+<div class="doc-title">
+    <h1>MARINE COVER NOTE</h1>
+
+</div>
+
+<!-- ===== META ===== -->
+<table style="width: 100%; border-collapse: collapse;">
+    <tr>
+        <td style="text-align: left;">
+            <strong>Policy No:</strong> {{ covernote.policy_no }}
+        </td>
+        <td style="text-align: right;">
+            <strong>Issue Date:</strong> {{ covernote.issue_date|date:"d-m-Y" }}
+        </td>
+    </tr>
+</table>
+
+<!-- ===== DESCRIPTION ===== -->
+<p class="marine-text">
+Subject to the Clauses and Conditions of the Company's Marine Cargo Policy form in use at the time of Shipment or despatch and to the Clauses and Conditions of Cover
+specified in the schedule hereto. This Cover Note is effected for the period of Cover stated below to insure for the voyage and/or voyages and/or transit stated their interest
+specified herein shipped and/or despatched within the limits of this Cover Note either by or for account of the Insured named below in which the said Insured has an insurable
+interest unless insured elsewhere prior to such interest being acquired or the Insurance of which is in the Insured's hands or under the Insured's control as selling and/or
+purchasing Agent. This Cover Note does not cover the interest of any other person or persons
+</p>
+
+<!-- ===== INSURED ===== -->
+<div class="section-title">1. INSURED DETAILS</div>
+<table class="table">
+<tr><td class="label">Name</td><td>{{ covernote.insured_name }}</td></tr>
+<tr><td class="label">Address</td><td>{{ covernote.insured_address }}</td></tr>
+<tr><td class="label">Group</td><td>{{ covernote.group_name }}</td></tr>
+</table>
+
+<!-- ===== COVERAGE ===== -->
+<div class="section-title">2. COVERAGE INFORMATION</div>
+<table class="table">
+<tr>
+    <td class="label">Type</td>
+    <td>{{ covernote.cover_note_type }}</td>
+    <td class="label">Risk</td>
+    <td>{{ covernote.risk_option }}</td>
+</tr>
+<tr>
+    <td class="label">Period</td>
+    <td colspan="3">
+        {{ covernote.period_from|date:"d-m-Y" }} to {{ covernote.period_to|date:"d-m-Y" }}
+    </td>
+</tr>
+<tr>
+    <td class="label">Sum Insured</td>
+    <td>{{ covernote.insured_amount }}</td>
+    <td class="label">Currency</td>
+    <td>{{ covernote.currency }}</td>
+</tr>
+<tr>
+    <td class="label">Total Sum Insured</td>
+    <td colspan="3">{{ covernote.total_sum_insured|floatformat:2 }}</td>
+</tr>
+</table>
+
+<!-- ===== VOYAGE ===== -->
+<div class="section-title">3. VOYAGE DETAILS</div>
+<table class="table">
+<tr>
+    <td class="label">Transit By</td>
+    <td>{{ covernote.transit_by }}</td>
+    <td class="label">From</td>
+    <td>{{ covernote.voyage_from }}</td>
+</tr>
+<tr>
+    <td class="label">To</td>
+    <td colspan="3">{{ covernote.voyage_to }}</td>
+</tr>
+<tr>
+    <td class="label">Goods</td>
+    <td colspan="3">{{ covernote.goods_description }}</td>
+</tr>
+</table>
+
+<!-- ===== PREMIUM ===== -->
+<div class="section-title">4. PREMIUM SUMMARY</div>
+<table class="premium-box">
+<tr>
+    <td class="label">Marine Rate</td>
+    <td>{{ covernote.marine_rate }}</td>
+    <td class="label">Net Premium</td>
+    <td>{{ covernote.net_premium|floatformat:2 }}</td>
+</tr>
+<tr>
+    <td class="label">Stamp Duty</td>
+    <td>{{ covernote.stamp_duty|floatformat:2 }}</td>
+    <td class="label">VAT</td>
+    <td>{{ covernote.vat_amount|floatformat:2 }}</td>
+</tr>
+<tr>
+    <td class="label"><strong>Total Premium</strong></td>
+    <td colspan="3"><strong>Tk. {{ covernote.total_premium|floatformat:2 }}</strong></td>
+</tr>
+</table>
+
+<!-- ===== CONDITIONS ===== -->
+<div class="footer-note">
+Cancellation: As per policy terms. <br>
+Other Conditions: As endorsed.
+</div>
+
+<!-- ===== SIGN ===== -->
+<table class="signature-table">
+<tr>
+<td>
+<div class="sign-line"></div>
+Prepared By
+</td>
+<td>
+<div class="sign-line"></div>
+Checked By
+</td>
+<td>
+<div class="sign-line"></div>
+Authorized Officer
+</td>
+</tr>
+</table>
+
+</body>
+</html>

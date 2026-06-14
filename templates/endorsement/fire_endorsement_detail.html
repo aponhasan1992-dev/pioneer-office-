@@ -1,0 +1,207 @@
+{% extends "base.html" %}
+
+{% block title %}Fire Endorsement Details{% endblock %}
+
+{% block content %}
+
+<div class="max-w-5xl mx-auto p-6 bg-white rounded-2xl shadow-lg space-y-6">
+
+    <!-- ================= HEADER ================= -->
+    <div class="border-b pb-4 space-y-1">
+
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800">
+            Fire Endorsement
+        </h2>
+
+        <p class="text-sm text-slate-500">
+            Endorsement No:
+            <span class="font-semibold text-slate-800">
+                {{ endorsement.endorsement_no }}
+            </span>
+        </p>
+
+        <p class="text-sm text-slate-500">
+            Policy No:
+            <span class="font-semibold text-slate-800">
+                {{ endorsement.firepolicy.policy_no }}
+            </span>
+        </p>
+
+    </div>
+
+
+    <!-- ================= KEY INFO ================= -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 text-sm">
+
+        <div class="bg-slate-50 p-3 rounded-xl">
+            <span class="text-slate-500 block">Date</span>
+            <span class="font-semibold">
+                {{ endorsement.date|date:"d M Y" }}
+            </span>
+        </div>
+
+        <div class="bg-slate-50 p-3 rounded-xl">
+            <span class="text-slate-500 block">Type</span>
+            <span class="font-semibold">
+                {{ endorsement.get_endorsement_type_display }}
+            </span>
+        </div>
+
+        <!-- PREMIUM CARD -->
+        {% if endorsement.additional_premium < 0 %}
+            {% set premium_color = "text-red-600 bg-red-50" %}
+        {% else %}
+            {% set premium_color = "text-green-600 bg-green-50" %}
+        {% endif %}
+
+        <div class="p-3 rounded-xl {{ premium_color }}">
+
+            <span class="block text-sm">
+                Premium
+            </span>
+
+            <span class="font-bold text-lg">
+                ৳ {{ endorsement.additional_premium|floatformat:2 }}
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= SUM INSURED ================= -->
+    <div>
+
+        <h3 class="text-lg font-semibold text-slate-700 mb-2 border-b pb-1">
+            Sum Insured
+        </h3>
+
+        <div class="grid sm:grid-cols-3 gap-4 text-sm">
+
+            <div class="bg-slate-50 p-3 rounded-xl">
+                <span class="text-slate-500 block">Old</span>
+                ৳ {{ endorsement.old_sum_insured|default:"0.00"|floatformat:2 }}
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl">
+                <span class="text-slate-500 block">New</span>
+                ৳ {{ endorsement.new_sum_insured|default:"0.00"|floatformat:2 }}
+            </div>
+
+            <div class="bg-blue-50 p-3 rounded-xl">
+                <span class="text-blue-600 block">Total</span>
+                <span class="font-bold">
+                    ৳ {{ endorsement.total_sum_insured|floatformat:2 }}
+                </span>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= RISK DETAILS ================= -->
+    <div>
+
+        <h3 class="text-lg font-semibold text-slate-700 mb-2 border-b pb-1">
+            Risk Details
+        </h3>
+
+        <div class="grid sm:grid-cols-3 gap-4 text-sm">
+
+            <div class="bg-slate-50 p-3 rounded-xl">
+                <span class="text-slate-500 block">Risk</span>
+                {{ endorsement.get_risk_display }}
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl">
+                <span class="text-slate-500 block">Rate</span>
+                {{ endorsement.risk_rate|floatformat:4 }} %
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl">
+                <span class="text-slate-500 block">Construction</span>
+                {{ endorsement.get_construction_display }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= NARRATION ================= -->
+    <div>
+
+        <h3 class="text-lg font-semibold text-slate-700 mb-2 border-b pb-1">
+            Narration
+        </h3>
+
+        <div class="bg-slate-50 p-3 rounded-xl text-sm">
+            {{ endorsement.narration|default:"-" }}
+        </div>
+
+    </div>
+
+
+    <!-- ================= PROPERTY INFO ================= -->
+    <div>
+
+        <h3 class="text-lg font-semibold text-slate-700 mb-2 border-b pb-1">
+            Property Information
+        </h3>
+
+        <div class="grid sm:grid-cols-2 gap-4 text-sm">
+
+            <div class="bg-slate-50 p-3 rounded-xl">
+                <span class="text-slate-500 block">Occupation</span>
+                {{ endorsement.occupation }}
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl">
+                <span class="text-slate-500 block">Owner</span>
+                {{ endorsement.owner_of_premises }}
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl sm:col-span-2">
+                <span class="text-slate-500 block">Situation</span>
+                {{ endorsement.situation }}
+            </div>
+
+            <div class="bg-slate-50 p-3 rounded-xl sm:col-span-2">
+                <span class="text-slate-500 block">Property Insured</span>
+                {{ endorsement.property_insured }}
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- ================= ACTIONS ================= -->
+    <div class="flex flex-wrap gap-3 pt-4 border-t">
+
+        <a href="{% url 'insurance:fire_endorsement_create' firepolicy_pk=endorsement.firepolicy.pk %}"
+           class="bg-blue-600 hover:bg-blue-700 text-white px-4 py-2 rounded-lg shadow">
+            + New Endorsement
+        </a>
+
+        <a href="{% url 'insurance:fire_endorsement_update' endorsement.pk %}"
+           class="bg-yellow-500 hover:bg-yellow-600 text-white px-4 py-2 rounded-lg shadow">
+            Edit
+        </a>
+
+        <a href="{% url 'insurance:fire_endorsement_pdf' endorsement.pk 'original' %}"
+           class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg shadow">
+            Download PDF
+        </a>
+
+        <a href="{% url 'insurance:fire_endorsement_list' firepolicy_pk=endorsement.firepolicy.pk %}"
+           class="bg-slate-500 hover:bg-slate-600 text-white px-4 py-2 rounded-lg shadow">
+            Back
+        </a>
+
+    </div>
+
+</div>
+
+{% endblock %}

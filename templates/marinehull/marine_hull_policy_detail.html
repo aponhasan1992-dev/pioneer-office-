@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+
+<title>
+    Marine Hull Policy - {{ policy.policy_no }}
+</title>
+
+{% load static humanize %}
+
+<style>
+
+/* ===== PAGE ===== */
+@page {
+    size: A4;
+    margin: 12mm;
+}
+
+/* ===== BODY ===== */
+body {
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #111;
+    line-height: 1.5;
+}
+
+/* ===== HEADER ===== */
+.header-table {
+    width: 100%;
+    border-bottom: 2px solid #000;
+    margin-bottom: 18px;
+    padding-bottom: 8px;
+}
+
+.company-bn {
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.company-en {
+    font-size: 13px;
+    font-weight: bold;
+}
+
+.address {
+    font-size: 10px;
+    color: #444;
+}
+
+.copy-badge {
+    border: 1px solid #000;
+    padding: 5px 10px;
+    font-size: 10px;
+    font-weight: bold;
+    display: inline-block;
+}
+
+/* ===== TITLE ===== */
+.main-title {
+    text-align: center;
+    font-size: 15px;
+    font-weight: bold;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+}
+
+/* ===== SECTION ===== */
+.section-title {
+    background: #e5e7eb;
+    border: 1px solid #000;
+    padding: 6px;
+    font-size: 12px;
+    font-weight: bold;
+    margin-top: 16px;
+}
+
+/* ===== TABLE ===== */
+.info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 5px;
+    margin-bottom: 10px;
+}
+
+.info-table td {
+    border: 1px solid #000;
+    padding: 7px;
+    vertical-align: top;
+}
+
+.label {
+    width: 28%;
+    font-weight: bold;
+    background: #f3f4f6;
+}
+
+/* ===== RISK ===== */
+.risk-box {
+    border: 1px solid #000;
+    padding: 10px;
+    margin-top: 6px;
+}
+
+.risk-item {
+    display: inline-block;
+    border: 1px solid #1d4ed8;
+    color: #1d4ed8;
+    padding: 4px 8px;
+    margin: 3px;
+    font-size: 10px;
+    font-weight: bold;
+}
+
+/* ===== SIGN ===== */
+.signature-table {
+    width: 100%;
+    margin-top: 45px;
+}
+
+.sign-line {
+    border-top: 1px solid #000;
+    width: 160px;
+    margin: 35px auto 5px;
+}
+
+/* ===== FOOTER ===== */
+.footer {
+    margin-top: 25px;
+    text-align: center;
+    font-size: 10px;
+    border-top: 1px solid #000;
+    padding-top: 5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<table class="header-table">
+
+    <tr>
+
+        <!-- LOGO -->
+        <td style="width:120px;">
+            <img src="{% static 'images/logo.png' %}"
+                 style="width:80px;">
+        </td>
+
+        <!-- COMPANY INFO -->
+        <td style="text-align:center;">
+
+            <div class="company-bn">
+                পাইওনিয়ার ইন্সুরেন্স পিএলসি
+            </div>
+
+            <div class="company-en">
+                PIONEER INSURANCE PLC
+            </div>
+
+            <div class="address">
+                Head Office: Rangs Babylonia (5th Floor),
+                246 Bir Uttam Mir Shawkat Sarak,
+                Dhaka-1208
+            </div>
+
+        </td>
+
+        <!-- COPY -->
+        <td style="width:120px; text-align:right;">
+
+            <div class="copy-badge">
+
+                {% if copy_type == "rough" %}
+                    ROUGH
+                {% elif copy_type == "copy" %}
+                    COPY
+                {% else %}
+                    ORIGINAL
+                {% endif %}
+
+            </div>
+
+        </td>
+
+    </tr>
+
+</table>
+
+<!-- ===== TITLE ===== -->
+<div class="main-title">
+    MARINE HULL INSURANCE POLICY
+</div>
+
+<!-- ===== POLICY INFO ===== -->
+<div class="section-title">
+    Policy Information
+</div>
+
+<table class="info-table">
+
+    <tr>
+        <td class="label">Policy No</td>
+        <td>{{ policy.policy_no }}</td>
+
+        <td class="label">Issue Date</td>
+        <td>{{ policy.issue_date|date:"d-m-Y" }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Status</td>
+        <td>{{ policy.status }}</td>
+
+        <td class="label">Rate</td>
+        <td>{{ policy.rate }}%</td>
+    </tr>
+
+</table>
+
+<!-- ===== INSURED ===== -->
+<div class="section-title">
+    Insured Information
+</div>
+
+<table class="info-table">
+
+    <tr>
+        <td class="label">Insured Name</td>
+        <td>{{ policy.insured_name }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Address</td>
+        <td>{{ policy.insured_address }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Contact No</td>
+        <td>{{ policy.contact_no }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Email</td>
+        <td>{{ policy.email }}</td>
+    </tr>
+
+</table>
+
+<!-- ===== VESSEL ===== -->
+<div class="section-title">
+    Vessel Information
+</div>
+
+<table class="info-table">
+
+    <tr>
+        <td class="label">Vessel Name</td>
+        <td>{{ policy.vessel_name }}</td>
+
+        <td class="label">Vessel Type</td>
+        <td>{{ policy.vessel_type }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Registration No</td>
+        <td>{{ policy.registration_no }}</td>
+
+        <td class="label">Engine No</td>
+        <td>{{ policy.engine_no }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">Builder Name</td>
+        <td>{{ policy.builder_name }}</td>
+
+        <td class="label">Year Built</td>
+        <td>{{ policy.year_built }}</td>
+    </tr>
+
+</table>
+
+<!-- ===== INSURANCE ===== -->
+<div class="section-title">
+    Insurance Information
+</div>
+
+<table class="info-table">
+
+    <tr>
+        <td class="label">Sum Insured</td>
+        <td>
+            Tk. {{ policy.sum_insured|floatformat:2|intcomma }}
+        </td>
+
+        <td class="label">Premium</td>
+        <td>
+            Tk. {{ policy.premium|floatformat:2|intcomma }}
+        </td>
+    </tr>
+
+    <tr>
+        <td class="label">VAT</td>
+        <td>
+            Tk. {{ policy.vat|floatformat:2|intcomma }}
+        </td>
+
+        <td class="label">Stamp Duty</td>
+        <td>
+            Tk. {{ policy.stamp_duty|floatformat:2|intcomma }}
+        </td>
+    </tr>
+
+    <tr>
+        <td class="label">Net Premium</td>
+        <td colspan="3">
+            <strong>
+                Tk. {{ policy.net_premium|floatformat:2|intcomma }}
+            </strong>
+        </td>
+    </tr>
+
+</table>
+
+<!-- ===== POLICY PERIOD ===== -->
+<div class="section-title">
+    Policy Duration
+</div>
+
+<table class="info-table">
+
+    <tr>
+        <td class="label">Issue Date</td>
+        <td>{{ policy.issue_date|date:"d-m-Y" }}</td>
+
+        <td class="label">Start Date</td>
+        <td>{{ policy.start_date|date:"d-m-Y" }}</td>
+    </tr>
+
+    <tr>
+        <td class="label">End Date</td>
+        <td colspan="3">
+            {{ policy.end_date|date:"d-m-Y" }}
+        </td>
+    </tr>
+
+</table>
+
+<!-- ===== RISKS ===== -->
+<div class="section-title">
+    Covered Risks
+</div>
+
+<div class="risk-box">
+
+    {% for risk in policy.risks.all %}
+
+        <span class="risk-item">
+            {{ risk.name }}
+        </span>
+
+    {% empty %}
+
+        No risks selected
+
+    {% endfor %}
+
+</div>
+
+<!-- ===== SIGNATURE ===== -->
+<table class="signature-table">
+
+    <tr>
+
+        <td style="text-align:left;">
+            <div class="sign-line"></div>
+            Prepared By
+        </td>
+
+        <td style="text-align:center;">
+            <div class="sign-line"></div>
+            Checked By
+        </td>
+
+        <td style="text-align:right;">
+            <div class="sign-line"></div>
+            Authorized Officer
+        </td>
+
+    </tr>
+
+</table>
+
+<!-- ===== FOOTER ===== -->
+<div class="footer">
+    © 2026 Pioneer Insurance PLC
+</div>
+
+</body>
+</html>

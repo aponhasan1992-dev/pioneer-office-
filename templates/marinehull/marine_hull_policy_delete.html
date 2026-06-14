@@ -1,0 +1,71 @@
+<!-- pioneer/templates/marine_hull_policy_delete.html -->
+
+{% extends "base.html" %}
+
+{% block title %}
+Delete Marine Hull Policy
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-xl mx-auto p-6">
+
+    <div class="bg-white rounded-2xl shadow p-8 text-center">
+
+        <div class="text-6xl mb-4">
+            ⚠️
+        </div>
+
+        <h1 class="text-3xl font-bold text-red-600 mb-4">
+
+            Delete Policy
+
+        </h1>
+
+        <p class="text-gray-600 mb-2">
+
+            You are about to delete:
+
+        </p>
+
+        <h2 class="text-xl font-semibold text-gray-800 mb-8">
+
+            {{ policy.policy_no }}
+
+        </h2>
+
+        <p class="text-sm text-gray-500 mb-8">
+
+            This action cannot be undone.
+
+        </p>
+
+        <form method="POST">
+
+            {% csrf_token %}
+
+            <div class="flex items-center justify-center gap-4">
+
+                <button type="submit"
+                        class="bg-red-600 hover:bg-red-700 text-white px-6 py-3 rounded-xl">
+
+                    Yes Delete
+
+                </button>
+
+                <a href="{% url 'insurance:marine_hull_policy_list' %}"
+                   class="bg-gray-200 hover:bg-gray-300 px-6 py-3 rounded-xl">
+
+                    Cancel
+
+                </a>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+{% endblock %}

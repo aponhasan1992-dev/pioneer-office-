@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Marine Hull Policy PDF</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            font-size: 12px;
+            color: #111;
+            line-height: 1.4;
+        }
+
+        /* ===== HEADER ===== */
+        .header-table {
+            width: 100%;
+            border-bottom: 2px solid #0f172a;
+            margin-bottom: 15px;
+        }
+
+        .company-bn {
+            font-size: 16px;
+            font-weight: bold;
+        }
+
+        .company-en {
+            font-size: 13px;
+            font-weight: bold;
+        }
+
+        .address {
+            font-size: 11px;
+            color: #444;
+        }
+
+        .copy-badge {
+            border: 1px solid #000;
+            padding: 4px 10px;
+            font-size: 11px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        /* ===== TITLE ===== */
+        .title {
+            font-size: 15px;
+            font-weight: bold;
+            text-align: center;
+            margin: 10px 0 15px;
+        }
+
+        /* ===== SECTION ===== */
+        .section {
+            margin-bottom: 12px;
+        }
+
+        .section-title {
+            font-size: 13px;
+            font-weight: bold;
+            border-bottom: 1px solid #000;
+            margin-bottom: 6px;
+            padding-bottom: 3px;
+        }
+
+        .row {
+            margin: 3px 0;
+        }
+
+        .label {
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<!-- ===== HEADER ===== -->
+<table class="header-table">
+    <tr>
+
+        <!-- LOGO -->
+        <td style="width:100px;">
+            <img src="http://127.0.0.1:8000/static/images/logo.png" style="width:80px;">
+        </td>
+
+        <!-- COMPANY INFO -->
+        <td style="text-align:center;">
+            <div class="company-bn">পাইওনিয়ার ইন্সুরেন্স পিএলসি</div>
+            <div class="company-en">PIONEER INSURANCE PLC</div>
+            <div class="address">
+                Head Office: Rangs Babylonia, 246 Bir Uttam Mir Shawkat Sarak, Dhaka-1208
+            </div>
+        </td>
+
+        <!-- COPY TYPE -->
+        <td style="width:120px; text-align:right;">
+            <div class="copy-badge">
+                {% if copy_type == "rough" %}
+                    ROUGH
+                {% elif copy_type == "copy" %}
+                    COPY
+                {% else %}
+                    ORIGINAL
+                {% endif %}
+            </div>
+        </td>
+
+    </tr>
+</table>
+
+<!-- ===== TITLE ===== -->
+<div class="title">
+    MARINE HULL INSURANCE POLICY
+</div>
+
+<p><strong>Policy No:</strong> {{ policy.policy_no }}</p>
+
+<!-- ===== INSURED ===== -->
+<div class="section">
+    <div class="section-title">Insured Information</div>
+
+    <div class="row"><span class="label">Name:</span> {{ policy.insured_name }}</div>
+    <div class="row"><span class="label">Address:</span> {{ policy.insured_address }}</div>
+    <div class="row"><span class="label">Contact:</span> {{ policy.contact_no }}</div>
+    <div class="row"><span class="label">Email:</span> {{ policy.email }}</div>
+</div>
+
+<!-- ===== VESSEL ===== -->
+<div class="section">
+    <div class="section-title">Vessel Information</div>
+
+    <div class="row"><span class="label">Vessel Name:</span> {{ policy.vessel_name }}</div>
+    <div class="row"><span class="label">Type:</span> {{ policy.vessel_type }}</div>
+    <div class="row"><span class="label">Registration No:</span> {{ policy.registration_no }}</div>
+    <div class="row"><span class="label">Engine No:</span> {{ policy.engine_no }}</div>
+</div>
+
+<!-- ===== INSURANCE ===== -->
+<div class="section">
+    <div class="section-title">Premium Information</div>
+
+    <div class="row"><span class="label">Sum Insured:</span> ৳{{ policy.sum_insured }}</div>
+    <div class="row"><span class="label">Premium:</span> ৳{{ policy.premium }}</div>
+    <div class="row"><span class="label">Net Premium:</span> ৳{{ policy.net_premium }}</div>
+</div>
+
+<!-- ===== FOOTER ===== -->
+<div style="margin-top:20px; font-size:10px; text-align:center; border-top:1px solid #000; padding-top:5px;">
+    © 2026 Pioneer Insurance PLC
+</div>
+
+</body>
+</html>

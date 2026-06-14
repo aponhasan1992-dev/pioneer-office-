@@ -1,0 +1,115 @@
+{% extends "base.html" %}
+{% load humanize %}
+{% load static %}
+
+{% block content %}
+
+<div class="max-w-6xl mx-auto p-6 bg-white rounded-xl shadow">
+
+    <!-- HEADER -->
+    <div class="border-b pb-4 flex gap-4 items-center">
+        <img src="{% static 'images/logo.png' %}" class="w-16">
+
+        <div>
+            <h1 class="text-xl font-bold">Fire Policy Details</h1>
+            <p class="text-sm text-gray-600">
+                Policy No: {{ firepolicy.policy_no }}
+            </p>
+        </div>
+    </div>
+
+    <!-- BASIC INFO -->
+    <div class="grid md:grid-cols-2 gap-4 text-sm mt-4">
+
+        <p><b>Insured Name:</b> {{ firepolicy.insured_name }}</p>
+        <p><b>Address:</b> {{ firepolicy.insured_address }}</p>
+
+        <p><b>Group:</b> {{ firepolicy.group_name }}</p>
+        <p><b>Construction:</b> {{ firepolicy.construction }}</p>
+
+        <p><b>Occupation:</b> {{ firepolicy.occupation }}</p>
+        <p><b>Situation:</b> {{ firepolicy.situation }}</p>
+
+    </div>
+
+    <!-- RISK ITEMS -->
+    <h3 class="mt-6 font-bold">Risk Items</h3>
+
+    <table class="w-full border text-sm mt-2">
+
+        <thead class="bg-gray-100">
+            <tr>
+                <th class="border p-2">Risk</th>
+                <th class="border p-2 text-right">Sum Insured</th>
+                <th class="border p-2 text-right">Rate</th>
+                <th class="border p-2 text-right">Premium</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for item in firepolicy.fireriskitem_set.all %}
+
+            <tr>
+                <td class="border p-2">
+                    {{ item.risk }}
+                </td>
+
+                <td class="border p-2 text-right">
+                    {{ item.sum_insured|default:0|floatformat:2|intcomma }}
+                </td>
+
+                <td class="border p-2 text-right">
+                    {{ item.rate|default:0 }}%
+                </td>
+
+                <td class="border p-2 text-right">
+                    {{ item.premium|default:0|floatformat:2|intcomma }}
+                </td>
+            </tr>
+
+            {% empty %}
+            <tr>
+                <td colspan="4" class="text-center p-3 text-gray-500">
+                    No items found
+                </td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+        <tfoot class="font-bold bg-gray-50">
+            <tr>
+                <td class="border p-2 text-right">Total</td>
+
+                <td class="border p-2 text-right">
+                    {{ firepolicy.total_sum_insured|default:0|floatformat:2|intcomma }}
+                </td>
+
+                <td></td>
+
+                <td class="border p-2 text-right">
+                    {{ firepolicy.net_premium|default:0|floatformat:2|intcomma }}
+                </td>
+            </tr>
+        </tfoot>
+
+    </table>
+
+    <!-- PREMIUM SUMMARY -->
+    <div class="mt-6 bg-blue-50 p-4 rounded">
+
+        <p><b>Net Premium:</b> {{ firepolicy.net_premium|default:0 }}</p>
+        <p><b>VAT:</b> {{ firepolicy.vat_amount|default:0 }}</p>
+        <p><b>Stamp Duty:</b> {{ firepolicy.stamp_duty|default:0 }}</p>
+
+        <p class="font-bold text-green-700 mt-2">
+            Total: {{ firepolicy.total_premium|default:0 }}
+        </p>
+
+    </div>
+
+</div>
+
+{% endblock %}

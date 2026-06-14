@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<h2>Marine Cover Note Preview</h2>
+
+<table border="1" cellpadding="10">
+
+<tr>
+<td>Marine Cover Note No</td>
+<td>{{ object.policy_no }}</td>
+</tr>
+
+<tr>
+<td>Insured Name</td>
+<td>{{ object.insured_name }}</td>
+</tr>
+
+<tr>
+<td>Address</td>
+<td>{{ object.insured_address }}</td>
+</tr>
+
+<tr>
+<td>Premium</td>
+<td>{{ object.net_premium }}</td>
+</tr>
+
+</table>
+
+<br>
+
+<a href="{% url 'marine_pdf' object.id 'original' %}">
+    <button>Original</button>
+</a>
+
+<a href="{% url 'marine_pdf' object.id 'copy' %}">
+    <button>Copy</button>
+</a>
+
+<a href="{% url 'marine_pdf' object.id 'rough' %}">
+    <button>Rough</button>
+</a>
+
+<button onclick="window.print()">Print</button>
+
+{% endblock %}

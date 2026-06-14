@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pioneer Insurance Login</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center">
+
+<div class="w-full max-w-md bg-white shadow-2xl rounded-2xl p-8">
+{% load static %}
+
+    <!-- Logo -->
+    <div class="text-center mb-8">
+        <img src="{% static 'images/logo.png' %}"
+             alt="Pioneer Insurance"
+             class="h-16 mx-auto mb-4 object-contain">
+
+        <h1 class="text-2xl font-bold text-blue-900">
+            Pioneer Insurance PLC
+        </h1>
+
+        <p class="text-gray-600 text-sm">
+            Enterprise Management System
+        </p>
+
+        <p class="text-xs text-gray-500 mt-2">
+            Secure Corporate Access Portal
+        </p>
+    </div>
+
+    <!-- Login Form -->
+    <h2 class="text-xl font-semibold text-center text-gray-800 mb-6">
+        Sign In
+    </h2>
+
+    <form method="post" class="space-y-5">
+        {% csrf_token %}
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Username
+            </label>
+            <input type="text"
+                   name="username"
+                   class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none"
+                   required>
+        </div>
+
+        <div>
+            <label class="block text-sm font-medium text-gray-700 mb-1">
+                Password
+            </label>
+            <input type="password"
+                   name="password"
+                   class="w-full border rounded-lg px-4 py-3 focus:ring-2 focus:ring-blue-500 outline-none"
+                   required>
+        </div>
+
+        <button type="submit"
+                class="w-full bg-blue-900 hover:bg-blue-800 text-white py-3 rounded-lg font-semibold transition">
+            Login Securely
+        </button>
+    </form>
+
+    <!-- Footer -->
+    <div class="mt-8 text-center text-xs text-gray-500 border-t pt-4">
+        © 2026 Pioneer Insurance PLC <br>
+        Secure Enterprise Insurance System
+    </div>
+
+</div>
+
+</body>
+</html>

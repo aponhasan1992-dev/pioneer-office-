@@ -1,0 +1,142 @@
+<!-- pioneer/templates/marine_hull_policy_list.html -->
+
+{% extends "base.html" %}
+
+{% block title %}
+Marine Hull Policies
+{% endblock %}
+
+{% block content %}
+
+<div class="max-w-7xl mx-auto p-6">
+
+    <div class="flex items-center justify-between mb-6">
+
+        <div>
+
+            <h1 class="text-3xl font-bold text-gray-800">
+                Marine Hull Policies
+            </h1>
+
+            <p class="text-gray-500 mt-1">
+                Manage all marine hull insurance policies
+            </p>
+
+        </div>
+
+        <a href="{% url 'insurance:marine_hull_policy_create' %}"
+           class="bg-blue-600 hover:bg-blue-700 text-white px-5 py-3 rounded-xl">
+
+            + Create Policy
+
+        </a>
+
+    </div>
+
+    <div class="bg-white rounded-2xl shadow overflow-hidden">
+
+        <div class="overflow-x-auto">
+
+            <table class="min-w-full">
+
+                <thead class="bg-gray-100">
+
+                    <tr class="text-left text-sm uppercase text-gray-600">
+
+                        <th class="px-5 py-4">Policy No</th>
+                        <th class="px-5 py-4">Insured</th>
+                        <th class="px-5 py-4">Vessel</th>
+                        <th class="px-5 py-4">Sum Insured</th>
+                        <th class="px-5 py-4">Premium</th>
+                        <th class="px-5 py-4">Status</th>
+                        <th class="px-5 py-4 text-center">Action</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody class="divide-y divide-gray-200">
+
+                    {% for policy in policies %}
+
+                    <tr class="hover:bg-gray-50">
+
+                        <td class="px-5 py-4 font-semibold">
+                            {{ policy.policy_no }}
+                        </td>
+
+                        <td class="px-5 py-4">
+                            {{ policy.insured_name }}
+                        </td>
+
+                        <td class="px-5 py-4">
+                            {{ policy.vessel_name }}
+                        </td>
+
+                        <td class="px-5 py-4">
+                            ৳ {{ policy.sum_insured }}
+                        </td>
+
+                        <td class="px-5 py-4 text-green-700 font-medium">
+                            ৳ {{ policy.net_premium }}
+                        </td>
+
+                        <td class="px-5 py-4">
+
+                            <span class="px-3 py-1 rounded-full text-xs bg-green-100 text-green-700">
+                                {{ policy.status }}
+                            </span>
+
+                        </td>
+
+                        <td class="px-5 py-4">
+
+                            <div class="flex items-center justify-center gap-3">
+
+                                <a href="{% url 'insurance:marine_hull_policy_detail' policy.pk %}"
+                                   class="text-blue-600 hover:underline">
+                                    View
+                                </a>
+
+                                <a href="{% url 'insurance:marine_hull_policy_update' policy.pk %}"
+                                   class="text-yellow-600 hover:underline">
+                                    Edit
+                                </a>
+
+                                <a href="{% url 'insurance:marine_hull_policy_delete' policy.pk %}"
+                                   class="text-red-600 hover:underline">
+                                    Delete
+                                </a>
+
+                            </div>
+
+                        </td>
+
+                    </tr>
+
+                    {% empty %}
+
+                    <tr>
+
+                        <td colspan="7"
+                            class="text-center py-16 text-gray-500">
+
+                            No Marine Hull Policy Found
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

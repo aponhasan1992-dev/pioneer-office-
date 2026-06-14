@@ -1,0 +1,113 @@
+{% extends 'base.html' %}
+
+{% block page_title %}
+Corporate Dashboard
+{% endblock %}
+
+{% block content %}
+
+<div class="mb-10">
+    <h1 class="text-4xl font-bold text-blue-900">
+        Insurance Management Overview
+    </h1>
+    <p class="text-gray-600 mt-2">
+        Monitor and manage all insurance operations efficiently
+    </p>
+</div>
+
+
+<div class="grid md:grid-cols-3 gap-8">
+
+    <!-- Fire Policy -->
+    <a href="{% url 'insurance:firepolicy_list' %}">
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-lg transition-all duration-300 border-l-8 border-blue-700">
+
+            <h2 class="text-2xl font-bold text-gray-800 mb-3">
+                Fire Policy
+            </h2>
+
+            <p class="text-gray-500">
+                Manage and monitor all fire insurance policies
+            </p>
+
+        </div>
+    </a>
+
+
+    <a href="{% url 'insurance:fire_endorsement_list_all' %}">
+
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-lg transition-all duration-300 border-l-8 border-green-700">
+
+            <h2 class="text-2xl font-bold text-gray-800 mb-3">
+                Endorsement
+            </h2>
+
+            <p class="text-gray-500">
+                Track policy endorsements and modifications
+            </p>
+
+        </div>
+
+    </a>
+
+    <!-- Marine Cover Note -->
+
+    <a href="{% url 'insurance:marinecovernote_list' %}">
+        <div class="card-hover bg-white rounded-2xl p-8 shadow-lg transition-all duration-300 border-l-8 border-purple-700">
+
+            <h2 class="text-2xl font-bold text-gray-800 mb-3">
+                Marine Cover Note
+            </h2>
+
+            <p class="text-gray-500">
+                Handle marine insurance cover notes
+            </p>
+
+        </div>
+     </a>
+
+    <a href="{% url 'insurance:marine_hull_policy_list' %}">
+        <div class="bg-white rounded-2xl p-8 shadow-lg border-l-8 border-sky-700 hover:-translate-y-1 hover:shadow-2xl transition-all duration-300 cursor-pointer">
+
+            <h2 class="text-2xl font-bold text-blue-800 mb-3">
+                Marine Hull Policy
+            </h2>
+
+            <p class="text-gray-500">
+                Handle marine insurance policy
+            </p>
+
+        </div>
+    </a>
+
+
+
+</div>
+
+
+<!-- Stats -->
+<div class="grid md:grid-cols-4 gap-6 mt-12">
+
+    <div class="bg-blue-700 text-white rounded-2xl p-6 shadow-lg">
+        <h3 class="text-lg">Active Policies</h3>
+        <p class="text-4xl font-bold mt-3">2</p>
+    </div>
+
+    <div class="bg-green-700 text-white rounded-2xl p-6 shadow-lg">
+        <h3 class="text-lg">Approved</h3>
+        <p class="text-4xl font-bold mt-3">5</p>
+    </div>
+
+    <div class="bg-yellow-500 text-white rounded-2xl p-6 shadow-lg">
+        <h3 class="text-lg">Pending</h3>
+        <p class="text-4xl font-bold mt-3">00</p>
+    </div>
+
+    <div class="bg-red-600 text-white rounded-2xl p-6 shadow-lg">
+        <h3 class="text-lg">Expired</h3>
+        <p class="text-4xl font-bold mt-3">1</p>
+    </div>
+
+</div>
+
+{% endblock %}

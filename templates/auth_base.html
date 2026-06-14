@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Login{% endblock %}</title>
+
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'css/tailwind.css' %}">
+</head>
+
+<body class="bg-gradient-to-br from-slate-50 to-blue-100 min-h-screen flex items-center justify-center">
+
+<div class="w-full">
+    {% block content %}
+    {% endblock %}
+</div>
+
+</body>
+</html>
